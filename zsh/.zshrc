@@ -30,7 +30,7 @@ alias ...='cd ../..'
 
 # Git aliases
 alias gs='git status'
-alias ga='git add'
+alias ga='git add; git status'
 alias gc='git commit -m'
 alias gp='git push'
 alias gl='git pull'
@@ -41,13 +41,16 @@ alias gd='git diff'
 alias gohome="cd ~"
 alias gocode="cd ~/code"
 alias godot="cd ~/code/dotfiles"
-
+alias reload="source ~/.zshrc"
+alias vim="nvim"
 
 ## PATH
 # Add common paths
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 # Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
+# Local 
+export PATH="/Users/ericfer/.local/bin:$PATH"
 
 
 # Custom functions
@@ -68,3 +71,5 @@ fi
 eval "$(starship init zsh)"
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /opt/homebrew/bin/terraform terraform
+
+
