@@ -18,12 +18,14 @@ local apps = {
     v = "Visual Studio Code",
     r = "Ghostty",
     m = "Activity Monitor",
+    n = "Miro",
 }
 
 -- URLs
 local urls = {
     w = "https://www.youtube.com/playlist?list=WL",
     z = "https://www.linkedin.com/in/ericfer/",
+    a = "https://www.instagram.com/",
 }
 
 -- Register applications shortcuts
