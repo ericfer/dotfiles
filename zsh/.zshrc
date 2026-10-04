@@ -20,6 +20,7 @@ export CLICOLOR=1
 export LSCOLORS=ExFxCxDxBxegedabagacad
 
 
+
 ## ALIASES
 # Basic aliases
 alias ll='ls -la'
@@ -30,7 +31,7 @@ alias ...='cd ../..'
 
 # Git aliases
 alias gs='git status'
-alias ga='git add; git status'
+alias ga='git add'
 alias gc='git commit -m'
 alias gp='git push'
 alias gl='git pull'
@@ -43,9 +44,11 @@ alias gocode="cd ~/code"
 alias godot="cd ~/code/dotfiles"
 alias reload="source ~/.zshrc"
 alias vim="nvim"
+alias ez="nvim ~/.zshrc"
 
-## PATH
-# Add common paths
+
+## ADDING TO PATH
+# Adding common paths
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 # Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
@@ -53,7 +56,8 @@ export PATH="/opt/homebrew/bin:$PATH"
 export PATH="/Users/ericfer/.local/bin:$PATH"
 
 
-# Custom functions
+
+## CUSTOM FUNCTIONS
 mkcd() {
     mkdir -p "$1" && cd "$1"
 }
@@ -67,9 +71,12 @@ if [ -f ~/.zshrc.local ]; then
     source ~/.zshrc.local
 fi
 
-# Load other tools
-eval "$(starship init zsh)"
+# Autocomplete (Does it need to be here or more in the beginning?)
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /opt/homebrew/bin/terraform terraform
 
+# Initiating Starhip prompt
+eval "$(starship init zsh)"
 
+# Enable fzf key bindings and fuzzy completion
+eval "$(fzf --zsh)"
